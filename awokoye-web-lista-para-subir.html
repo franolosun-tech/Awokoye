@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Awokoye: consultas de Ifá y su filosofía</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Comprende la raíz de lo que estás viviendo y recibe orientación de Ifá para saber cómo actuar. Consultas online de 60 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fff; --fg:#080808; --muted:#626262; --line:#d8d8d8;
+  --soft:#f4f4f2; --ink:#080808;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Work Sans',system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.05}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:5px}
+.wrap{width:min(1160px,calc(100% - 64px));margin:0 auto}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:1.55rem;letter-spacing:-.06em;text-decoration:none}
+.nav{display:flex;align-items:center;gap:30px}
+.link{font-size:.9rem;text-decoration:none}
+.link:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 25px;background:var(--ink);border:1px solid var(--ink);color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:.01em;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:#fff;color:#080808;transform:translateY(-2px)}
+.btn.small{min-height:42px;padding:10px 18px;font-size:.82rem}
+.hero{position:relative;overflow:hidden;min-height:610px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:60px;padding:100px 0 110px}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--fg)}
+.hero h1{max-width:760px;font-size:clamp(3.5rem,8vw,7.6rem);font-weight:600;letter-spacing:-.065em;line-height:.94}
+.hero p{max-width:570px;margin:30px 0 34px;color:var(--muted);font-size:1.12rem;line-height:1.8}
+.hero-art{position:relative;min-height:390px;display:grid;place-items:center}
+.hero-art:before{content:"";position:absolute;width:min(31vw,370px);aspect-ratio:1;border:1px solid #bdbdbd;border-radius:50%}
+.hero-art:after{content:"";position:absolute;width:min(23vw,270px);aspect-ratio:1;border:1px solid #bdbdbd;border-radius:50%;transform:rotate(-28deg) scaleX(1.35)}
+.mark{position:relative;z-index:1;width:190px;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--fg);border-radius:50%;font-family:'Fraunces',Georgia,serif;font-size:5rem;letter-spacing:-.1em}
+.mark:after{content:"";position:absolute;inset:12px;border:1px solid #aaa;border-radius:50%}
+.art-caption{position:absolute;bottom:8px;right:0;font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.hero-index{position:absolute;bottom:38px;left:0;font-size:.7rem;letter-spacing:.16em;color:var(--muted)}
+section{border-top:1px solid var(--line);padding:105px 0}
+.section-kicker{margin-bottom:18px;color:var(--muted);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+section h2{max-width:650px;font-size:clamp(2.5rem,5vw,4.6rem);font-weight:600;letter-spacing:-.055em}
+.cols{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);gap:90px;align-items:start}
+.text{max-width:610px;font-family:'Fraunces',Georgia,serif;font-size:1.25rem;line-height:1.7}
+.text p+p{margin-top:1.2em}
+.gives{list-style:none;margin:0;padding:0}
+.gives li{display:grid;grid-template-columns:46px 1fr;gap:18px;padding:25px 0;border-bottom:1px solid var(--line)}
+.gives li:first-child{border-top:1px solid var(--line)}
+.gives li:before{content:"—";font-family:'Fraunces',Georgia,serif;font-size:1.4rem}
+.gives h3{margin-bottom:7px;font-size:1.4rem;font-weight:600;letter-spacing:-.02em}
+.gives p,.steps p{color:var(--muted);font-size:.96rem;line-height:1.7}
+.steps{list-style:none;counter-reset:step;margin:54px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.steps li{counter-increment:step;border-top:1px solid var(--fg);padding-top:22px}
+.steps li:before{content:"0" counter(step);display:block;margin-bottom:45px;font-family:'Fraunces',Georgia,serif;font-size:2.8rem;letter-spacing:-.06em}
+.steps h3{margin-bottom:10px;font-size:1.55rem;font-weight:600}
+.faq{max-width:850px;margin-left:auto}
+details{border-bottom:1px solid var(--line);padding:23px 0}
+details:first-of-type{border-top:1px solid var(--line);margin-top:42px}
+summary{display:flex;justify-content:space-between;gap:20px;cursor:pointer;list-style:none;font-weight:600;font-size:1.03rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.4rem;font-weight:400;line-height:1}
+details[open] summary:after{content:"−"}
+details p{max-width:650px;margin-top:14px;color:var(--muted);line-height:1.75}
+.final{position:relative;overflow:hidden;text-align:center;background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.final .wrap{position:relative;z-index:1}
+.final h2{margin:0 auto;max-width:800px}
+.final p{max-width:460px;margin:22px auto 30px;color:var(--muted)}
+.final .tt{margin-top:25px;color:var(--muted);font-size:.88rem}
+.final .tt a{text-underline-offset:4px}
+footer{padding:30px 0 38px;color:var(--muted);font-size:.82rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;align-items:center}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:800px){
+ .wrap{width:min(100% - 40px,600px)}
+ header .wrap{height:72px}
+ .nav{gap:18px}
+ .hero{min-height:0;grid-template-columns:1fr;padding:78px 0 90px;gap:35px}
+ .hero h1{font-size:clamp(3.4rem,13vw,6rem)}
+ .hero-art{min-height:260px}
+ .hero-art:before{width:230px}
+ .hero-art:after{width:175px}
+ .mark{width:130px;font-size:3.7rem}
+ .art-caption{right:10px;bottom:0}
+ .hero-index{bottom:28px}
+ section{padding:76px 0}
+ .cols{grid-template-columns:1fr;gap:34px}
+ .steps{grid-template-columns:1fr;gap:30px;margin-top:40px}
+ .steps li:before{margin-bottom:18px;font-size:2.2rem}
+ .faq{margin-left:0}
+}
+@media(max-width:420px){
+ body{font-size:15px}
+ .wrap{width:calc(100% - 36px)}
+ .brand{font-size:1.35rem}
+ .nav{gap:14px}
+ .link{font-size:.82rem}
+ .btn.small{padding:9px 13px}
+ .hero{padding-top:62px}
+ .hero p{font-size:1rem}
+ section{padding:64px 0}
+ .gives li{grid-template-columns:25px 1fr;gap:12px}
+ footer .wrap{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">Awokoye</a>
+    <nav class="nav"><a class="link" href="https://www.tiktok.com/@awokoye" target="_blank" rel="noopener">TikTok</a><a class="btn small" href="https://tidycal.com/franolosun/consulta-por-ifa-regular" target="_blank" rel="noopener">Reservar</a></nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Awokoye · Orientación a través de Ifá</div>
+      <h1>Todo tiene una raíz. Comprende la tuya.</h1>
+      <p>Cuando algo se repite o te preocupa, no siempre basta con buscar una respuesta. A través de Ifá podemos explorar qué hay detrás de tu situación y qué puedes hacer a partir de ahora.</p>
+      <a class="btn" href="https://tidycal.com/franolosun/consulta-por-ifa-regular" target="_blank" rel="noopener">Reservar mi consulta <span aria-hidden="true">&nbsp;↗</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="mark">Ifá</div>
+      <div class="art-caption">Comprender · Orientar · Actuar</div>
+    </div>
+    <div class="hero-index">01 / CONSULTA Y FILOSOFÍA</div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap cols">
+    <div><div class="section-kicker">01 · El enfoque</div><h2>Ifá: respuestas para comprender y orientación para actuar.</h2></div>
+    <div class="text">
+      <p>Hay momentos en los que los problemas económicos, las relaciones o las preocupaciones por la salud nos hacen preguntarnos qué está pasando y por qué llegamos a esta situación.</p>
+      <p>Ifá es un sistema yoruba de sabiduría y adivinación que, a través de sus 256 Odù, ofrece un marco para explorar lo que estás viviendo. La consulta busca comprender la raíz del problema, recibir orientación y reconocer qué pasos puedes trabajar después.</p>
+      <p>No se trata solamente de obtener respuestas: se trata también de entender el consejo y llevarlo a la práctica.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <div><div class="section-kicker">02 · La experiencia</div><h2>Lo que recibirás en tu consulta</h2></div>
+    <ul class="gives">
+      <li><h3>Comprender la raíz</h3><p>Exploraremos qué puede estar detrás de la situación que te preocupa y por qué llegas a Ifá con esa pregunta.</p></li>
+      <li><h3>Tu Odù a seguir</h3><p>Recibirás el Odù que orientará el trabajo sobre tu situación durante 16 días. Será el punto de partida para la lectura y sus consejos. Este período forma parte de mi método de acompañamiento.</p></li>
+      <li><h3>Orientación para tu camino</h3><p>Conversaremos sobre tu situación, las recomendaciones de Ifá, las cosas que conviene hacer y aquellas que se señalan como prohibiciones o cuidados.</p></li>
+      <li><h3>Ebbó para trabajar tu situación</h3><p>Según lo que indique la consulta, recibirás orientación sobre los ebbó o trabajos que pueden acompañar el proceso. Si corresponde realizar alguno, conversaremos sobre ello.</p></li>
+      <li><h3>Qué hacer después</h3><p>La intención es que no termines la consulta con más dudas: revisaremos cómo comprender el consejo y qué acciones puedes llevar a tu día a día.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-kicker">03 · El proceso</div><h2>Tu consulta, paso a paso</h2>
+    <ol class="steps">
+      <li><h3>Reserva</h3><p>Elige el día y la hora disponibles en el calendario. Si tienes dudas o necesitas ayuda para reservar, puedes escribirme por WhatsApp.</p></li>
+      <li><h3>Prepárate</h3><p>Piensa qué buscas en la consulta y qué situación deseas comprender. Si tienes preguntas, puedes anotarlas. Te recomiendo tener lápiz y cuaderno a mano para registrar los consejos.</p></li>
+      <li><h3>Nos encontramos</h3><p>Recibirás un mensaje de recordatorio una hora antes. Luego tendremos una sesión online de 60 minutos para trabajar tu consulta.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <div><div class="section-kicker">04 · Antes de reservar</div><h2>Preguntas frecuentes</h2></div>
+    <div class="faq">
+      <details><summary>¿Qué es Ifá?</summary><p>Ifá es una tradición de conocimiento, orientación y adivinación de raíz yoruba. A través de sus Odù transmite enseñanzas, relatos y consejos que ayudan a interpretar situaciones de la vida.</p></details>
+      <details><summary>¿Qué es un Odù?</summary><p>Los Odù son los signos o corpus de Ifá. Cada uno reúne enseñanzas, historias y orientaciones que se interpretan de acuerdo con la consulta.</p></details>
+      <details><summary>¿Necesito conocer la religión yoruba?</summary><p>No. Puedes llegar sin conocimientos previos. Durante la consulta te explicaré los conceptos que aparezcan con un lenguaje claro.</p></details>
+      <details><summary>¿Tengo que estar iniciado para consultar?</summary><p>No necesitas estar iniciado para solicitar una consulta de orientación. Si tienes una situación particular relacionada con tu práctica religiosa, puedes comentármela antes de reservar.</p></details>
+      <details><summary>¿Qué es un ebbó?</summary><p>En Ifá, el ebbó es un trabajo o cumplimiento ritual indicado según la orientación recibida. Su naturaleza y propósito dependen de cada consulta; te explicaré lo que corresponda a tu caso.</p></details>
+      <details><summary>¿Qué son las prohibiciones?</summary><p>Son indicaciones sobre aquello que se recomienda evitar o cuidar durante un período determinado, de acuerdo con la orientación de la consulta.</p></details>
+      <details><summary>¿Puedo consultar por cualquier problema?</summary><p>Puedes traer preguntas sobre relaciones, trabajo, economía, decisiones personales y otros asuntos que te preocupen. La consulta busca ofrecer orientación desde Ifá.</p></details>
+      <details><summary>¿Ifá garantiza que mi problema se resolverá?</summary><p>No sería responsable prometer resultados garantizados. La consulta ofrece orientación y recomendaciones; lo que hagas con ellas también forma parte de tu camino. La orientación espiritual no sustituye la atención médica, psicológica, legal ni financiera.</p></details>
+      <details><summary>¿Cuánto dura la consulta?</summary><p>La sesión es online y tiene una duración de 60 minutos.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Comprende lo que estás viviendo. Decide cómo avanzar.</h2>
+    <p>Reserva tu espacio y trae la situación que necesitas mirar con más claridad.</p>
+    <a class="btn" href="https://tidycal.com/franolosun/consulta-por-ifa-regular" target="_blank" rel="noopener">Reservar mi consulta <span aria-hidden="true">&nbsp;↗</span></a>
+    <div class="tt">También me encuentras en TikTok: <a href="https://www.tiktok.com/@awokoye" target="_blank" rel="noopener">@awokoye</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Awokoye</span><a href="https://www.tiktok.com/@awokoye" target="_blank" rel="noopener">TikTok @awokoye</a></div>
+</footer>
+</body>
+</html>
