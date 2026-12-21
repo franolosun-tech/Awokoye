@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagos · Awokoye</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Selecciona tu método de pago para confirmar tu consulta de Ifá con Awokoye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script
+  src="https://www.paypal.com/sdk/js?client-id=BAABD5MpkWNVq0eFInbY5YJDs7-5M-0ZKeOTp7XgHlJgb9NnMy_5J1Fp8wAd2qSz6ToyFwKuAeOxZKppmU&components=hosted-buttons&disable-funding=venmo&currency=USD">
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fff; --fg:#080808; --muted:#626262; --line:#d8d8d8;
+  --soft:#f4f4f2; --ink:#080808;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Work Sans',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.08}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:1.45rem;letter-spacing:-.06em;text-decoration:none}
+.back-link{font-size:.86rem;font-weight:500;text-decoration:none;color:var(--muted);transition:color .2s}
+.back-link:hover{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+
+/* Intro compacta */
+.pay-head{padding:36px 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--fg)}
+.pay-head h1{font-size:clamp(2rem,4vw,3.1rem);font-weight:600;letter-spacing:-.05em}
+.pay-head p{max-width:440px;color:var(--muted);font-size:.94rem;line-height:1.55}
+
+/* Grid compacto de métodos */
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:26px 0}
+.card{border:1px solid var(--line);background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:14px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.card h2{font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.tag{font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;background:var(--soft);border:1px solid var(--line);color:var(--fg);white-space:nowrap}
+
+/* Filas de datos */
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;background:var(--soft);border:1px solid #e6e6e4}
+.row-label{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.row-val{font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums}
+.copy-btn{appearance:none;background:#fff;border:1px solid var(--line);color:var(--fg);padding:5px 9px;font-family:inherit;font-size:.72rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+.copy-btn:hover{border-color:var(--fg);background:var(--fg);color:#fff}
+.copy-btn.done{background:var(--fg);border-color:var(--fg);color:#fff}
+
+/* QR Binance */
+.qr-box{display:flex;align-items:center;gap:14px;padding:12px;background:var(--soft);border:1px solid #e6e6e4}
+.qr-img{width:112px;height:112px;object-fit:contain;background:#fff;border:1px solid var(--line);flex-shrink:0;padding:4px}
+.qr-meta{font-size:.82rem;color:var(--muted);line-height:1.45}
+.qr-meta strong{color:var(--fg);display:block;margin-bottom:4px;font-size:.9rem}
+
+/* PayPal */
+.paypal-area{min-height:120px;display:flex;flex-direction:column;justify-content:center}
+.note{font-size:.78rem;color:var(--muted);line-height:1.45;margin-top:auto}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:10px 18px;background:var(--ink);border:1px solid var(--ink);color:#fff;text-decoration:none;font-family:inherit;font-size:.85rem;font-weight:600;letter-spacing:.01em;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--fg)}
+.btn.outline{background:#fff;color:var(--fg);border-color:var(--fg)}
+.btn.outline:hover{background:var(--fg);color:#fff}
+
+/* Franja de confirmación */
+.confirm-bar{background:var(--soft);border:1px solid var(--line);padding:18px 22px;margin-bottom:34px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.confirm-bar h3{font-size:1.15rem;font-weight:600;margin-bottom:2px}
+.confirm-bar p{font-size:.86rem;color:var(--muted)}
+.confirm-actions{display:flex;gap:10px;flex-wrap:wrap}
+.confirm-actions .btn{width:auto;min-height:42px;padding:9px 18px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:22px 0 28px;color:var(--muted);font-size:.8rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:960px){
+  .methods{grid-template-columns:1fr;gap:14px}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .pay-head{padding:26px 0 20px}
+  .confirm-bar{padding:16px}
+  .confirm-actions{width:100%}
+  .confirm-actions .btn{flex:1 1 auto}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">Awokoye</a>
+    <a class="back-link" href="index.html">← Volver al inicio</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="pay-head">
+    <div>
+      <div class="eyebrow">Paso previo · Métodos de pago</div>
+      <h1>Elige cómo pagar tu consulta</h1>
+    </div>
+    <p>Realiza tu pago por cualquiera de estos tres medios. Luego envíame tu comprobante y agenda tu fecha y hora.</p>
+  </div>
+
+  <div class="methods">
+    <!-- Pago Móvil -->
+    <article class="card">
+      <div class="card-top">
+        <h2>Pago Móvil</h2>
+        <span class="tag">Solo Venezuela</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div>
+            <span class="row-label">Banco</span>
+            <span class="row-val">Mercantil (0105)</span>
+          </div>
+          <button class="copy-btn" type="button" data-copy="0105">Copiar</button>
+        </div>
+        <div class="row">
+          <div>
+            <span class="row-label">Cédula</span>
+            <span class="row-val">28.500.002</span>
+          </div>
+          <button class="copy-btn" type="button" data-copy="28500002">Copiar</button>
+        </div>
+        <div class="row">
+          <div>
+            <span class="row-label">Teléfono</span>
+            <span class="row-val">04125011066</span>
+          </div>
+          <button class="copy-btn" type="button" data-copy="04125011066">Copiar</button>
+        </div>
+      </div>
+      <button class="btn outline" type="button" data-copy="Banco: Mercantil 0105 | CI: 28.500.002 | Tlf: 04125011066">Copiar todos los datos</button>
+    </article>
+
+    <!-- Binance -->
+    <article class="card">
+      <div class="card-top">
+        <h2>Binance Pay</h2>
+        <span class="tag">USDT / Cripto</span>
+      </div>
+      <div class="qr-box">
+        <img class="qr-img" src="binance-qr.jpeg" alt="Código QR de Binance Pay para User-06379">
+        <div class="qr-meta">
+          <strong>Escanea con tu app</strong>
+          Abre Binance Pay, escanea el código o busca el usuario indicado abajo.
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="row-label">Usuario Binance</span>
+          <span class="row-val">User-06379</span>
+        </div>
+        <button class="copy-btn" type="button" data-copy="User-06379">Copiar</button>
+      </div>
+      <p class="note">Verifica que el destinatario coincida con <strong>User-06379</strong> antes de confirmar.</p>
+    </article>
+
+    <!-- PayPal -->
+    <article class="card">
+      <div class="card-top">
+        <h2>PayPal</h2>
+        <span class="tag">USD · Tarjeta</span>
+      </div>
+      <div class="paypal-area">
+        <div id="paypal-container-QMKNJF4MSZF7L"></div>
+        <script>
+          paypal.HostedButtons({
+            hostedButtonId: "QMKNJF4MSZF7L",
+          }).render("#paypal-container-QMKNJF4MSZF7L");
+        </script>
+      </div>
+      <p class="note">Puedes pagar con tu cuenta PayPal o tarjeta internacional a través de la pasarela segura de PayPal.</p>
+    </article>
+  </div>
+
+  <!-- Confirmación y paso al calendario -->
+  <section class="confirm-bar" aria-label="Confirmar pago y agendar">
+    <div>
+      <h3>¿Ya realizaste el pago?</h3>
+      <p>Envía el comprobante por WhatsApp o continúa directamente al calendario para elegir tu horario.</p>
+    </div>
+    <div class="confirm-actions">
+      <a class="btn" href="
